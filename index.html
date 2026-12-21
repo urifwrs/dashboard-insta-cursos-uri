@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Insta Cursos URI FW</title>
+<meta name="description" content="Acompanhamento das contas de Instagram dos cursos da URI Frederico Westphalen. Coleta de 21/12/2026.">
+<style>
+  :root{
+    --azul:#0b3d91; --azul2:#1256c4; --azul-claro:#e8f0fc; --texto:#17233b;
+    --muted:#5a6a86; --borda:#d7e1f2; --fundo:#f4f7fd; --card:#ffffff;
+    --alerta-bg:#fff3e0; --alerta-tx:#8a5200; --parada-bg:#fde8e8; --parada-tx:#9b1c1c;
+    --ok-bg:#e6f4ea; --ok-tx:#1e6b34;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--fundo);color:var(--texto);line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+  header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:34px 0 28px;margin-bottom:22px}
+  header .wrap{padding-bottom:0}
+  h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15}
+  .sub{margin:0;max-width:760px;color:#dbe7fb;font-size:1.02rem}
+  .coleta{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);
+          border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 14px;font-weight:600}
+  h2{font-size:1.25rem;margin:30px 0 12px;color:var(--azul)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:16px}
+  .kpi .num{font-size:1.7rem;font-weight:800;color:var(--azul);line-height:1.1}
+  .kpi .rot{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .controles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px}
+  .filtros button{border:1px solid var(--borda);background:#fff;color:var(--azul);
+    border-radius:999px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-weight:600}
+  .filtros button.ativo{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .controles input[type=search],.controles select{border:1px solid var(--borda);border-radius:10px;
+    padding:8px 12px;font-size:.95rem;background:#fff;color:var(--texto)}
+  .controles input[type=search]{flex:1 1 200px;min-width:160px}
+  .contagem{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .cartao{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:16px;
+          display:flex;flex-direction:column;gap:8px}
+  .cartao h3{margin:0;font-size:1.08rem;line-height:1.25}
+  .handle{color:var(--azul2);text-decoration:none;font-weight:600;word-break:break-all}
+  .handle:hover{text-decoration:underline}
+  .camada{align-self:flex-start;background:var(--azul-claro);color:var(--azul);
+          border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+  .nums{display:flex;gap:18px;flex-wrap:wrap}
+  .nums div b{display:block;font-size:1.25rem;color:var(--azul)}
+  .nums div span{color:var(--muted);font-size:.82rem}
+  .linha{font-size:.93rem;color:var(--texto)}
+  .linha span{color:var(--muted)}
+  .selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .selo{border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+  .selo.alerta{background:var(--alerta-bg);color:var(--alerta-tx)}
+  .selo.parada{background:var(--parada-bg);color:var(--parada-tx)}
+  .selo.story{background:var(--ok-bg);color:var(--ok-tx)}
+  .ranking{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:18px}
+  .rank-linha{display:grid;grid-template-columns:minmax(120px,220px) 1fr 64px;gap:10px;
+              align-items:center;padding:5px 0;font-size:.93rem}
+  .rank-linha .nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra-fundo{background:var(--azul-claro);border-radius:6px;height:16px;overflow:hidden}
+  .barra{background:linear-gradient(90deg,var(--azul),var(--azul2));height:100%;border-radius:6px}
+  .rank-linha .valor{text-align:right;font-weight:700;color:var(--azul)}
+  .alertas{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:6px 20px}
+  .alertas li{margin:10px 0}
+  footer{margin-top:34px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--borda);padding-top:16px}
+  footer p{margin:6px 0}
+  @media (max-width:560px){
+    .grade{grid-template-columns:1fr}
+    .rank-linha{grid-template-columns:minmax(96px,140px) 1fr 56px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Dashboard Insta Cursos URI FW</h1>
+    <p class="sub">Acompanhamento das contas de Instagram dos cursos da URI Frederico Westphalen —
+      cursos em oferta, contas institucionais e Ensino Digital (EaD).</p>
+    <span class="coleta">Coleta de 21/12/2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Indicadores">
+    <div class="kpi"><div class="num">20</div><div class="rot">contas acompanhadas</div></div>
+    <div class="kpi"><div class="num">41.508</div><div class="rot">seguidores somados</div></div>
+    <div class="kpi"><div class="num">7.745</div><div class="rot">publicações somadas</div></div>
+    <div class="kpi"><div class="num">2</div><div class="rot">contas paradas há mais de 90 dias</div></div>
+    <div class="kpi"><div class="num">6 de 20</div><div class="rot">contas com story ativo na coleta (15 stories)</div></div>
+  </section>
+
+  <h2>Contas</h2>
+  <div class="controles">
+    <div class="filtros" role="group" aria-label="Filtrar por camada">
+      <button type="button" data-camada="todas" class="ativo">Todos</button>
+      <button type="button" data-camada="oferta">Cursos em oferta</button>
+      <button type="button" data-camada="institucional">Institucional</button>
+      <button type="button" data-camada="ead">EaD</button>
+    </div>
+    <input type="search" id="busca" placeholder="Buscar por nome ou @…" aria-label="Buscar por nome ou arroba">
+    <select id="ordenar" aria-label="Ordenar contas">
+      <option value="seguidores">Ordenar: seguidores</option>
+      <option value="publicacoes">Ordenar: publicações</option>
+      <option value="ultima">Ordenar: última postagem</option>
+      <option value="stories">Ordenar: stories ativos</option>
+    </select>
+  </div>
+  <p class="contagem" id="contagem"></p>
+  <section class="grade" id="grade" aria-live="polite"></section>
+
+  <h2>Ranking de seguidores — cursos em oferta</h2>
+  <section class="ranking" id="ranking"></section>
+
+  <h2>Alertas e achados</h2>
+  <section class="alertas">
+    <ul>
+      <li><strong>2 contas paradas há mais de 90 dias:</strong> @posgraduacao.urifw (última postagem em 06/11/2024)
+        e @uri_naescola (27/11/2024). Todas as 14 contas dos cursos em oferta postaram entre 08/10/2026 e 19/12/2026.</li>
+      <li><strong>6 cursos em oferta sem link na bio:</strong> Arquitetura e Urbanismo, Biomedicina, Educação Física,
+        Enfermagem, Engenharia Civil e Farmácia — quem chega ao perfil não tem caminho direto para inscrição ou contato.</li>
+      <li><strong>3 contas ainda pessoais</strong>, sem os insights de conta profissional: @agrouri_fw,
+        @arqeurb.uri.fw e @pedagogia_urifw.</li>
+      <li><strong>Melhor última postagem da coleta:</strong> Terapia Ocupacional (@terapiaocupacionalurifw),
+        em 27/11/2026, com 274 curtidas, 36 comentários e 13.752 reproduções.</li>
+      <li><strong>Stories na coleta:</strong> 15 stories ativos em 6 das 20 contas — @fisiourifw e @uri.fw com 4 cada;
+        @urifwdireito, @uriescolafw e @uri_ensinodigital com 2; @terapiaocupacionalurifw com 1.
+        Conta quieta no feed pode estar ativa nos stories, como o Direito.</li>
+      <li><strong>Conta mais recente do conjunto:</strong> @capacitaurifw (Centro de Extensão / cursos livres),
+        com 1 seguidor e a primeira publicação em 17/12/2026.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><strong>Método.</strong> Dados dos perfis públicos do Instagram, coletados em 21/12/2026.
+      Sem acesso aos insights internos das contas.</p>
+    <p>A soma de seguidores pode contar a mesma pessoa em várias contas.</p>
+    <p>Stories duram 24 horas: a coleta é um retrato do momento, sem visualizações nem curtidas
+      (esses números são insight interno de cada conta).</p>
+    <p>Atualização semanal às segundas-feiras; stories coletados diariamente por volta das 8h10
+      (America/Sao_Paulo).</p>
+  </footer>
+</main>
+
+<script>
+const CAMADAS = {oferta:"Cursos em oferta", institucional:"Institucional", ead:"EaD"};
+// ultima: data ISO da postagem própria mais recente; curtidas/comentarios/reproducoes dessa postagem (null = não retornado/não se aplica)
+// selos: "sem-link" | "pessoal" | "parada"
+const CONTAS = [
+  {nome:"Administração", usuario:"adm_uri", camada:"oferta", seguidores:919, publicacoes:84, ultima:"2026-11-30", curtidas:59, comentarios:0, reproducoes:null, stories:0, selos:[]},
+  {nome:"Agronomia + Tecnologia em Agropecuária", usuario:"agrouri_fw", camada:"oferta", seguidores:1773, publicacoes:452, ultima:"2026-12-12", curtidas:70, comentarios:3, reproducoes:null, stories:0, selos:["pessoal"]},
+  {nome:"Arquitetura e Urbanismo", usuario:"arqeurb.uri.fw", camada:"oferta", seguidores:741, publicacoes:216, ultima:"2026-11-19", curtidas:11, comentarios:0, reproducoes:null, stories:0, selos:["sem-link","pessoal"]},
+  {nome:"Biomedicina", usuario:"biomedicinaurifw", camada:"oferta", seguidores:965, publicacoes:194, ultima:"2026-11-18", curtidas:4, comentarios:0, reproducoes:null, stories:0, selos:["sem-link"]},
+  {nome:"Ciências Contábeis", usuario:"contabeisurifw", camada:"oferta", seguidores:569, publicacoes:46, ultima:"2026-12-14", curtidas:41, comentarios:1, reproducoes:null, stories:0, selos:[]},
+  {nome:"Direito", usuario:"urifwdireito", camada:"oferta", seguidores:2731, publicacoes:267, ultima:"2026-11-05", curtidas:72, comentarios:5, reproducoes:null, stories:2, selos:[]},
+  {nome:"Educação Física (semipresencial)", usuario:"edfurifw", camada:"oferta", seguidores:649, publicacoes:155, ultima:"2026-10-08", curtidas:47, comentarios:6, reproducoes:2704, stories:0, selos:["sem-link"]},
+  {nome:"Enfermagem", usuario:"enf_uri", camada:"oferta", seguidores:928, publicacoes:317, ultima:"2026-12-11", curtidas:75, comentarios:4, reproducoes:3222, stories:0, selos:["sem-link"]},
+  {nome:"Engenharia Civil", usuario:"engcivil.urifw", camada:"oferta", seguidores:851, publicacoes:200, ultima:"2026-10-28", curtidas:29, comentarios:0, reproducoes:null, stories:0, selos:["sem-link"]},
+  {nome:"Farmácia", usuario:"farmaciaurifw", camada:"oferta", seguidores:1278, publicacoes:219, ultima:"2026-11-10", curtidas:138, comentarios:2, reproducoes:5257, stories:0, selos:["sem-link"]},
+  {nome:"Fisioterapia", usuario:"fisiourifw", camada:"oferta", seguidores:1491, publicacoes:343, ultima:"2026-12-06", curtidas:20, comentarios:5, reproducoes:1267, stories:4, selos:[]},
+  {nome:"Pedagogia", usuario:"pedagogia_urifw", camada:"oferta", seguidores:537, publicacoes:64, ultima:"2026-12-02", curtidas:42, comentarios:0, reproducoes:1985, stories:0, selos:["pessoal"]},
+  {nome:"Psicologia", usuario:"curso_de_psicologia_uri_fw", camada:"oferta", seguidores:1344, publicacoes:502, ultima:"2026-12-19", curtidas:98, comentarios:3, reproducoes:null, stories:0, selos:[]},
+  {nome:"Terapia Ocupacional", usuario:"terapiaocupacionalurifw", camada:"oferta", seguidores:678, publicacoes:77, ultima:"2026-11-27", curtidas:274, comentarios:36, reproducoes:13752, stories:1, selos:[]},
+  {nome:"URI Frederico Westphalen", usuario:"uri.fw", camada:"institucional", seguidores:18205, publicacoes:3499, ultima:"2026-12-19", curtidas:217, comentarios:0, reproducoes:null, stories:4, selos:[]},
+  {nome:"URI Escola FW", usuario:"uriescolafw", camada:"institucional", seguidores:3741, publicacoes:352, ultima:"2026-12-16", curtidas:161, comentarios:0, reproducoes:null, stories:2, selos:[]},
+  {nome:"URI na Escola", usuario:"uri_naescola", camada:"institucional", seguidores:874, publicacoes:84, ultima:"2024-11-27", curtidas:55, comentarios:5, reproducoes:2482, stories:0, selos:["parada"]},
+  {nome:"Pós-graduação URI/FW", usuario:"posgraduacao.urifw", camada:"institucional", seguidores:348, publicacoes:58, ultima:"2024-11-06", curtidas:16, comentarios:1, reproducoes:1687, stories:0, selos:["parada"]},
+  {nome:"Centro de Extensão URI FW (cursos livres)", usuario:"capacitaurifw", camada:"institucional", seguidores:1, publicacoes:1, ultima:"2026-12-17", curtidas:0, comentarios:0, reproducoes:8, stories:0, selos:[]},
+  {nome:"URI Ensino Digital", usuario:"uri_ensinodigital", camada:"ead", seguidores:2885, publicacoes:615, ultima:"2026-12-21", curtidas:5, comentarios:0, reproducoes:null, stories:2, selos:[]}
+];
+const SELOS = {
+  "sem-link": ["alerta","Sem link na bio"],
+  "pessoal": ["alerta","Conta pessoal"],
+  "parada": ["parada","Parada há +90 dias"]
+};
+const fmt = n => n.toLocaleString("pt-BR");
+const fmtData = iso => { const [a,m,d] = iso.split("-"); return d+"/"+m+"/"+a; };
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+let camadaAtual = "todas";
+const grade = document.getElementById("grade");
+const contagem = document.getElementById("contagem");
+const busca = document.getElementById("busca");
+const ordenar = document.getElementById("ordenar");
+
+function cartao(c){
+  const eng = [];
+  if (c.curtidas !== null) eng.push(fmt(c.curtidas) + " curtidas");
+  if (c.comentarios !== null) eng.push(fmt(c.comentarios) + " comentários");
+  if (c.reproducoes !== null) eng.push(fmt(c.reproducoes) + " reproduções");
+  const selos = c.selos.map(s => '<span class="selo ' + SELOS[s][0] + '">' + SELOS[s][1] + "</span>");
+  if (c.stories > 0) selos.push('<span class="selo story">' + c.stories + (c.stories === 1 ? " story ativo" : " stories ativos") + "</span>");
+  return '<article class="cartao">' +
+    "<h3>" + c.nome + "</h3>" +
+    '<a class="handle" href="https://www.instagram.com/' + c.usuario + '/" target="_blank" rel="noopener">@' + c.usuario + "</a>" +
+    '<span class="camada">' + CAMADAS[c.camada] + "</span>" +
+    '<div class="nums"><div><b>' + fmt(c.seguidores) + "</b><span>seguidores</span></div>" +
+    "<div><b>" + fmt(c.publicacoes) + "</b><span>publicações</span></div></div>" +
+    '<p class="linha"><span>Última postagem:</span> ' + fmtData(c.ultima) +
+      (eng.length ? " · " + eng.join(" · ") : "") + "</p>" +
+    '<p class="linha"><span>Stories ativos na coleta:</span> ' + c.stories + "</p>" +
+    (selos.length ? '<div class="selos">' + selos.join("") + "</div>" : "") +
+    "</article>";
+}
+
+function render(){
+  const termo = norm(busca.value.trim().replace(/^@/,""));
+  let lista = CONTAS.filter(c =>
+    (camadaAtual === "todas" || c.camada === camadaAtual) &&
+    (!termo || norm(c.nome).includes(termo) || norm(c.usuario).includes(termo)));
+  const chave = ordenar.value;
+  lista.sort((a,b) => chave === "ultima" ? b.ultima.localeCompare(a.ultima) : b[chave] - a[chave]);
+  grade.innerHTML = lista.map(cartao).join("") ||
+    '<p class="contagem">Nenhuma conta encontrada para esse filtro.</p>';
+  contagem.textContent = "Mostrando " + lista.length + " de " + CONTAS.length + " contas.";
+}
+
+document.querySelectorAll(".filtros button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filtros button").forEach(b => b.classList.remove("ativo"));
+    btn.classList.add("ativo");
+    camadaAtual = btn.dataset.camada;
+    render();
+  });
+});
+busca.addEventListener("input", render);
+ordenar.addEventListener("change", render);
+render();
+
+// Ranking de seguidores dos cursos em oferta
+const cursos = CONTAS.filter(c => c.camada === "oferta").sort((a,b) => b.seguidores - a.seguidores);
+const max = cursos[0].seguidores;
+document.getElementById("ranking").innerHTML = cursos.map(c =>
+  '<div class="rank-linha"><span class="nome" title="' + c.nome + '">' + c.nome + "</span>" +
+  '<div class="barra-fundo"><div class="barra" style="width:' + Math.max(2, Math.round(c.seguidores / max * 100)) + '%"></div></div>' +
+  '<span class="valor">' + fmt(c.seguidores) + "</span></div>"
+).join("");
+</script>
+</body>
+</html>
