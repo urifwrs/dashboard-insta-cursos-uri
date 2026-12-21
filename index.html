@@ -50,6 +50,14 @@
   .nums div span{color:var(--muted);font-size:.82rem}
   .linha{font-size:.93rem;color:var(--texto)}
   .linha span{color:var(--muted)}
+  .formatos{background:var(--fundo);border:1px solid var(--borda);border-radius:10px;padding:10px 12px}
+  .formatos .titulo{font-size:.82rem;font-weight:700;color:var(--azul);margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+  .formatos ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.92rem}
+  .formatos li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .formatos .rotulo{color:var(--muted)}
+  .formatos .tempo{font-weight:700;color:var(--texto);text-align:right}
+  .formatos .tempo.longa{color:var(--parada-tx)}
+  .formatos .data{color:var(--muted);font-weight:400;font-size:.85rem}
   .selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
   .selo{border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
   .selo.alerta{background:var(--alerta-bg);color:var(--alerta-tx)}
@@ -110,6 +118,9 @@
       <option value="stories">Ordenar: stories ativos</option>
       <option value="posts30d">Ordenar: postagens em 30 dias</option>
       <option value="taxa">Ordenar: taxa de engajamento (30 dias)</option>
+      <option value="semReel">Ordenar: há mais tempo sem reel</option>
+      <option value="semCarrossel">Ordenar: há mais tempo sem carrossel</option>
+      <option value="semFoto">Ordenar: há mais tempo sem foto</option>
     </select>
   </div>
   <p class="contagem" id="contagem"></p>
@@ -135,13 +146,23 @@
       <li><strong>Desempenho nos últimos 30 dias (desde 21/11/2026):</strong> 43 postagens somadas nas 20 contas. A conta mais frequente foi @uri_ensinodigital (10 postagens), seguida de @fisiourifw (8, todas em vídeo/reel). 7 contas não postaram no período — 5 cursos em oferta (@arqeurb.uri.fw, @biomedicinaurifw, @urifwdireito, @edfurifw e @engcivil.urifw) e as 2 institucionais paradas.</li>
       <li><strong>Engajamento nos últimos 30 dias:</strong> entre os cursos, a maior taxa média foi da Terapia Ocupacional (@terapiaocupacionalurifw), 26,3% dos seguidores por postagem (média de 178 curtidas + comentários), seguida de Pedagogia (7,8%) e Administração (6,4%). Taxa alta em conta pequena pede leitura com o tamanho da base.</li>
       <li><strong>Variação de seguidores:</strong> esta é a primeira coleta do pacote desempenho, então ainda não há variação para mostrar; ela aparece a partir da próxima coleta semanal.</li>
+      <li><strong>Há quanto tempo sem postar cada formato (cursos em oferta, em 21/12/2026):</strong>
+        sem reel há mais de 90 dias são 3 contas — @engcivil.urifw (625 dias, desde 05/04/2025),
+        @urifwdireito (419 dias, desde 28/10/2025) e @biomedicinaurifw (256 dias, desde 09/04/2026).
+        Sem carrossel há mais de 90 dias são 4 — @pedagogia_urifw (1.589 dias, desde 15/08/2022),
+        @fisiourifw (628 dias, desde 02/04/2025), @edfurifw (201 dias) e @arqeurb.uri.fw (174 dias).
+        Sem foto há mais de 90 dias são 2 — @terapiaocupacionalurifw (293 dias, desde 03/03/2026) e @edfurifw (132 dias, desde 11/08/2026).
+        O detalhe por conta, com link para o último post de cada formato, está em cada cartão abaixo do desempenho;
+        @capacitaurifw ainda nunca postou carrossel nem foto (só tem 1 publicação, um reel).</li>
       <li><strong>Conta mais recente do conjunto:</strong> @capacitaurifw (Centro de Extensão / cursos livres),
         com 1 seguidor e a primeira publicação em 17/12/2026; a bio anuncia inscrições, mas ainda sem link para clicar.</li>
     </ul>
   </section>
 
   <footer>
-    <p><strong>Método.</strong> Dados dos perfis públicos do Instagram, coletados em 21/12/2026, incluindo o pacote desempenho dos últimos 30 dias (desde 21/11/2026): postagens no período, mistura de formatos, melhor postagem e taxa de engajamento média (curtidas + comentários por postagem, divididos pelos seguidores). Sem acesso aos insights internos das contas.</p>
+    <p><strong>Método.</strong> Dados dos perfis públicos do Instagram, coletados em 21/12/2026, incluindo o pacote desempenho dos últimos 30 dias (desde 21/11/2026): postagens no período, mistura de formatos, melhor postagem e taxa de engajamento média (curtidas + comentários por postagem, divididos pelos seguidores). Sem acesso aos insights internos das contas. O bloco “há quanto tempo sem postar cada formato” mostra,
+      para reel, carrossel e foto, a data do post mais recente daquele formato encontrado na coleta de 21/12/2026
+      e quantos dias se passaram até essa data, com link para o post.</p>
     <p>A soma de seguidores pode contar a mesma pessoa em várias contas.</p>
     <p>Stories duram 24 horas: a coleta é um retrato do momento, sem visualizações nem curtidas
       (esses números são insight interno de cada conta).</p>
@@ -180,7 +201,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/DgY4ffTEVQE/",
       "carrossel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-11-11",
+        "https://www.instagram.com/reel/DfnrQnjRyk5/",
+        40
+      ],
+      "carrossel": [
+        "2026-11-30",
+        "https://www.instagram.com/p/DgY4ffTEVQE/",
+        21
+      ],
+      "foto": [
+        "2026-11-19",
+        "https://www.instagram.com/p/Df7ZhdKRp7P/",
+        32
+      ]
+    }
   },
   {
     "nome": "Agronomia + Tecnologia em Agropecuária",
@@ -209,7 +247,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/Dg3dqiblbgB/",
       "carrossel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-10-31",
+        "https://www.instagram.com/reel/DfKuaoNPQM4/",
+        51
+      ],
+      "carrossel": [
+        "2026-12-12",
+        "https://www.instagram.com/p/Dg3dqiblbgB/",
+        9
+      ],
+      "foto": [
+        "2026-10-23",
+        "https://www.instagram.com/p/De1chiEP9SO/",
+        59
+      ]
+    }
   },
   {
     "nome": "Arquitetura e Urbanismo",
@@ -230,7 +285,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2026-11-11",
+        "https://www.instagram.com/reel/Dfn9g_iRSLr/",
+        40
+      ],
+      "carrossel": [
+        "2026-06-30",
+        "https://www.instagram.com/p/DaO32WUDk_M/",
+        174
+      ],
+      "foto": [
+        "2026-11-19",
+        "https://www.instagram.com/p/Df8XkQqu8oJ/",
+        32
+      ]
+    }
   },
   {
     "nome": "Biomedicina",
@@ -250,7 +322,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2026-04-09",
+        "https://www.instagram.com/reel/DW7xcwNjiNN/",
+        256
+      ],
+      "carrossel": [
+        "2026-11-16",
+        "https://www.instagram.com/p/Df0uKdZjnLI/",
+        35
+      ],
+      "foto": [
+        "2026-11-18",
+        "https://www.instagram.com/p/Df5MY8xuTNN/",
+        33
+      ]
+    }
   },
   {
     "nome": "Ciências Contábeis",
@@ -278,7 +367,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/Dg78apRBv-4/",
       "imagem"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-05",
+        "https://www.instagram.com/reel/DgkaARFBQM6/",
+        16
+      ],
+      "carrossel": [
+        "2026-10-23",
+        "https://www.instagram.com/p/De1pIIqHLTN/",
+        59
+      ],
+      "foto": [
+        "2026-12-14",
+        "https://www.instagram.com/p/Dg78apRBv-4/",
+        7
+      ]
+    }
   },
   {
     "nome": "Direito",
@@ -296,7 +402,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2025-10-28",
+        "https://www.instagram.com/reel/DQXiECfkb1p/",
+        419
+      ],
+      "carrossel": [
+        "2026-11-05",
+        "https://www.instagram.com/p/DfYtuHZEfY8/",
+        46
+      ],
+      "foto": [
+        "2026-10-23",
+        "https://www.instagram.com/p/De2xb6XxTYs/",
+        59
+      ]
+    }
   },
   {
     "nome": "Educação Física (semipresencial)",
@@ -316,7 +439,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2026-10-08",
+        "https://www.instagram.com/reel/DeP7QfNPB_t/",
+        74
+      ],
+      "carrossel": [
+        "2026-06-03",
+        "https://www.instagram.com/p/DZIVhBPjpT1/",
+        201
+      ],
+      "foto": [
+        "2026-08-11",
+        "https://www.instagram.com/p/Db6N3hNJJ9C/",
+        132
+      ]
+    }
   },
   {
     "nome": "Enfermagem",
@@ -346,7 +486,24 @@ const CONTAS = [
       3222,
       "https://www.instagram.com/reel/Dg0sr2dOc0T/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-11",
+        "https://www.instagram.com/reel/Dg0sr2dOc0T/",
+        10
+      ],
+      "carrossel": [
+        "2026-11-25",
+        "https://www.instagram.com/p/DgL0CgtlfwV/",
+        26
+      ],
+      "foto": [
+        "2026-10-05",
+        "https://www.instagram.com/p/DeHUz3lK2vf/",
+        77
+      ]
+    }
   },
   {
     "nome": "Engenharia Civil",
@@ -366,7 +523,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2025-04-05",
+        "https://www.instagram.com/reel/DIEHFaygYgp/",
+        625
+      ],
+      "carrossel": [
+        "2026-10-28",
+        "https://www.instagram.com/p/DfDLyfBoKou/",
+        54
+      ],
+      "foto": [
+        "2026-10-07",
+        "https://www.instagram.com/p/DeMRgnyoc7A/",
+        75
+      ]
+    }
   },
   {
     "nome": "Farmácia",
@@ -395,7 +569,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/DgROJ1IIGsW/",
       "carrossel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-11-10",
+        "https://www.instagram.com/reel/DflYR5tsSsJ/",
+        41
+      ],
+      "carrossel": [
+        "2026-11-27",
+        "https://www.instagram.com/p/DgROJ1IIGsW/",
+        24
+      ],
+      "foto": [
+        "2026-11-18",
+        "https://www.instagram.com/p/Df5L31PMbg1/",
+        33
+      ]
+    }
   },
   {
     "nome": "Fisioterapia",
@@ -422,7 +613,24 @@ const CONTAS = [
       2824,
       "https://www.instagram.com/reel/DgLInUZxfSc/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-06",
+        "https://www.instagram.com/reel/Dgnr2hBR6uq/",
+        15
+      ],
+      "carrossel": [
+        "2025-04-02",
+        "https://www.instagram.com/p/DH9oXR0pHah/",
+        628
+      ],
+      "foto": [
+        "2026-10-15",
+        "https://www.instagram.com/p/DehxqEbpwBw/",
+        67
+      ]
+    }
   },
   {
     "nome": "Pedagogia",
@@ -451,7 +659,24 @@ const CONTAS = [
       1985,
       "https://www.instagram.com/reel/DgeGck5tB8B/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-02",
+        "https://www.instagram.com/reel/DgeGck5tB8B/",
+        19
+      ],
+      "carrossel": [
+        "2022-08-15",
+        "https://www.instagram.com/p/ChTMlY5pzLt/",
+        1589
+      ],
+      "foto": [
+        "2026-10-14",
+        "https://www.instagram.com/p/Def0rqhgRRC/",
+        68
+      ]
+    }
   },
   {
     "nome": "Psicologia",
@@ -479,7 +704,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/DhJst9HIrpT/",
       "imagem"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-11-18",
+        "https://www.instagram.com/reel/Df5kCrZoOBM/",
+        33
+      ],
+      "carrossel": [
+        "2026-12-09",
+        "https://www.instagram.com/p/DgvedtlE5y0/",
+        12
+      ],
+      "foto": [
+        "2026-12-19",
+        "https://www.instagram.com/p/DhJst9HIrpT/",
+        2
+      ]
+    }
   },
   {
     "nome": "Terapia Ocupacional",
@@ -507,7 +749,24 @@ const CONTAS = [
       13753,
       "https://www.instagram.com/reel/DgQ4bWbtIAN/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-11-27",
+        "https://www.instagram.com/reel/DgQ4bWbtIAN/",
+        24
+      ],
+      "carrossel": [
+        "2026-11-24",
+        "https://www.instagram.com/p/DgINC-mEVp3/",
+        27
+      ],
+      "foto": [
+        "2026-03-03",
+        "https://www.instagram.com/p/DVby-bLj4q_/",
+        293
+      ]
+    }
   },
   {
     "nome": "URI Frederico Westphalen (câmpus)",
@@ -536,7 +795,24 @@ const CONTAS = [
       null,
       "https://www.instagram.com/p/DhHB6Sim8an/",
       "carrossel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-14",
+        "https://www.instagram.com/reel/Dg8XugjqwqJ/",
+        7
+      ],
+      "carrossel": [
+        "2026-12-19",
+        "https://www.instagram.com/p/DhJliH0G1Hn/",
+        2
+      ],
+      "foto": [
+        "2026-11-26",
+        "https://www.instagram.com/p/DgNRQrgCKVF/",
+        25
+      ]
+    }
   },
   {
     "nome": "URI Escola (educação básica)",
@@ -564,7 +840,24 @@ const CONTAS = [
       16441,
       "https://www.instagram.com/reel/DgyEixfkfw-/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-10",
+        "https://www.instagram.com/reel/DgyGK_6DbFH/",
+        11
+      ],
+      "carrossel": [
+        "2026-12-16",
+        "https://www.instagram.com/p/DhBuMQ3npNg/",
+        5
+      ],
+      "foto": [
+        "2026-06-25",
+        "https://www.instagram.com/p/DaBO6BwRr3l/",
+        179
+      ]
+    }
   },
   {
     "nome": "URI na Escola (captação nas escolas)",
@@ -584,7 +877,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2024-11-27",
+        "https://www.instagram.com/reel/DC4j0GNPftg/",
+        754
+      ],
+      "carrossel": [
+        "2023-05-31",
+        "https://www.instagram.com/p/Cs6BUWOgUjo/",
+        1300
+      ],
+      "foto": [
+        "2023-07-17",
+        "https://www.instagram.com/p/CuzsDd9glFU/",
+        1253
+      ]
+    }
   },
   {
     "nome": "Pós-graduação",
@@ -604,7 +914,24 @@ const CONTAS = [
     "taxa": null,
     "engMedio": null,
     "formatos": {},
-    "melhor": null
+    "melhor": null,
+    "formatosUltimos": {
+      "reel": [
+        "2024-11-06",
+        "https://www.instagram.com/reel/DCCnityPQD3/",
+        775
+      ],
+      "carrossel": [
+        "2024-11-01",
+        "https://www.instagram.com/p/DB1nntRP1c4/",
+        780
+      ],
+      "foto": [
+        "2023-08-09",
+        "https://www.instagram.com/p/Cvvr5i5OAyJ/",
+        1230
+      ]
+    }
   },
   {
     "nome": "Centro de Extensão / cursos livres",
@@ -633,7 +960,16 @@ const CONTAS = [
       8,
       "https://www.instagram.com/reel/DhDOnexKJ61/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-17",
+        "https://www.instagram.com/reel/DhDOnexKJ61/",
+        4
+      ],
+      "carrossel": null,
+      "foto": null
+    }
   },
   {
     "nome": "Ensino Digital da URI",
@@ -662,7 +998,24 @@ const CONTAS = [
       3943,
       "https://www.instagram.com/reel/DhGipY4ifTH/",
       "vídeo/reel"
-    ]
+    ],
+    "formatosUltimos": {
+      "reel": [
+        "2026-12-18",
+        "https://www.instagram.com/reel/DhGipY4ifTH/",
+        3
+      ],
+      "carrossel": [
+        "2026-12-03",
+        "https://www.instagram.com/p/DgfltzDBelG/",
+        18
+      ],
+      "foto": [
+        "2026-12-21",
+        "https://www.instagram.com/p/DhNg_JaTQT3/",
+        0
+      ]
+    }
   }
 ];
 const SELOS = {
@@ -695,6 +1048,26 @@ function linhaDesempenho(c){
   return '<p class="linha"><span>Últimos 30 dias:</span> ' + c.posts30d + (c.posts30d===1?" postagem":" postagens") +
     (formatos ? " (" + formatos + ")" : "") + taxa + "</p>" + melhor;
 }
+function tempoSemPostar(dias){
+  if (dias === 0) return "hoje";
+  if (dias === 1) return "há 1 dia";
+  return "há " + fmt(dias) + " dias";
+}
+function blocoFormatos(c){
+  const rotulos = [["reel","Reel"],["carrossel","Carrossel"],["foto","Foto"]];
+  const itens = rotulos.map(([chave,rotulo]) => {
+    const v = c.formatosUltimos ? c.formatosUltimos[chave] : null;
+    if (!v) return "<li><span class=\"rotulo\">" + rotulo + "</span>" +
+      '<span class="tempo longa">nunca postou</span></li>';
+    const [data,url,dias] = v;
+    return "<li><span class=\"rotulo\">" + rotulo + "</span>" +
+      '<span class="tempo' + (dias > 90 ? " longa" : "") + '">' + tempoSemPostar(dias) +
+      ' <span class="data">(<a class="handle" href="' + url + '" target="_blank" rel="noopener">' +
+      fmtData(data) + "</a>)</span></span></li>";
+  }).join("");
+  return '<div class="formatos"><p class="titulo">Há quanto tempo sem postar cada formato</p><ul>' +
+    itens + "</ul></div>";
+}
 function cartao(c){
   const eng = [];
   if (c.curtidas !== null) eng.push(fmt(c.curtidas) + " curtidas");
@@ -711,6 +1084,7 @@ function cartao(c){
     '<p class="linha"><span>Última postagem:</span> ' + fmtData(c.ultima) +
       (eng.length ? " · " + eng.join(" · ") : "") + "</p>" +
     linhaDesempenho(c) +
+    blocoFormatos(c) +
     '<p class="linha"><span>Stories ativos na coleta:</span> ' + c.stories + "</p>" +
     (selos.length ? '<div class="selos">' + selos.join("") + "</div>" : "") +
     "</article>";
@@ -722,7 +1096,17 @@ function render(){
     (camadaAtual === "todas" || c.camada === camadaAtual) &&
     (!termo || norm(c.nome).includes(termo) || norm(c.usuario).includes(termo)));
   const chave = ordenar.value;
-  lista.sort((a,b) => chave === "ultima" ? b.ultima.localeCompare(a.ultima) : (b[chave] ?? -1) - (a[chave] ?? -1));
+  const diasFormato = (c,formato) => {
+    const v = c.formatosUltimos ? c.formatosUltimos[formato] : null;
+    return v ? v[2] : Number.MAX_SAFE_INTEGER;
+  };
+  lista.sort((a,b) => {
+    if (chave === "ultima") return b.ultima.localeCompare(a.ultima);
+    if (chave === "semReel") return diasFormato(b,"reel") - diasFormato(a,"reel");
+    if (chave === "semCarrossel") return diasFormato(b,"carrossel") - diasFormato(a,"carrossel");
+    if (chave === "semFoto") return diasFormato(b,"foto") - diasFormato(a,"foto");
+    return (b[chave] ?? -1) - (a[chave] ?? -1);
+  });
   grade.innerHTML = lista.map(cartao).join("") ||
     '<p class="contagem">Nenhuma conta encontrada para esse filtro.</p>';
   contagem.textContent = "Mostrando " + lista.length + " de " + CONTAS.length + " contas.";
